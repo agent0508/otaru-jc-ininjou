@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'">
+<title>定時総会・新年懇親会 返信と委任状</title>
+<style>
+  :root{--ink:#1f2328;--sub:#6b7280;--line:#d9dde3;--accent:#1d4ed8;--bg:#f6f7f9}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;font-size:17px;line-height:1.6}
+  main{max-width:560px;margin:0 auto;padding:20px 16px 48px}
+  h1{font-size:20px;margin:4px 0 2px}
+  .org{color:var(--sub);font-size:14px;margin:0 0 18px}
+  section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 14px}
+  h2{font-size:15px;margin:0 0 10px;color:var(--sub);font-weight:600}
+  .row{margin:0 0 14px}
+  .row:last-child{margin-bottom:0}
+  .label{display:block;font-weight:600;margin:0 0 6px}
+  .seg{display:flex;gap:8px}
+  .seg label{flex:1}
+  .seg input{position:absolute;opacity:0;pointer-events:none}
+  .seg span{display:block;text-align:center;padding:12px 0;border:1.5px solid var(--line);border-radius:10px;font-weight:600;background:#fff}
+  .seg input:checked+span{border-color:var(--accent);background:var(--accent);color:#fff}
+  .seg input:focus-visible+span{outline:3px solid #93c5fd}
+  input[type=text],select{width:100%;font-size:17px;padding:12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+  input[type=text]:focus,select:focus{outline:none;border-color:var(--accent)}
+  .suffix{display:flex;align-items:center;gap:8px}
+  .suffix span{font-weight:600}
+  .quote{background:var(--bg);border-radius:10px;padding:12px;font-size:15px;margin:0 0 12px}
+  .pad{position:relative;border:1.5px dashed #9aa3af;border-radius:10px;background:#fff;touch-action:none}
+  .pad canvas{display:block;width:100%;height:170px;border-radius:10px}
+  .pad .hint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#b6bcc6;pointer-events:none;font-size:15px}
+  .tools{display:flex;justify-content:flex-end;margin-top:6px}
+  button{font:inherit;cursor:pointer}
+  .ghost{background:none;border:none;color:var(--accent);font-size:15px;padding:6px 4px}
+  .main-btn{width:100%;padding:15px;border:none;border-radius:12px;background:var(--accent);color:#fff;font-weight:700;font-size:18px}
+  .main-btn:disabled{background:#9db1e8}
+  .err{color:#b91c1c;font-size:14px;margin:8px 0 0;min-height:1em}
+  #result{display:none}
+  #result img{width:100%;border:1px solid var(--line);border-radius:8px;background:#fff}
+  .btns{display:flex;gap:10px;margin-top:12px}
+  .btns button{flex:1;padding:13px;border-radius:12px;font-weight:700}
+  .b1{background:var(--accent);color:#fff;border:none}
+  .b2{background:#fff;color:var(--accent);border:1.5px solid var(--accent)}
+  .note{color:var(--sub);font-size:13px;margin:10px 0 0}
+</style>
+</head>
+<body>
+<main>
+  <h1>定時総会・新年懇親会 返信と委任状</h1>
+  <p class="org">2027年度 一般社団法人小樽青年会議所</p>
+
+  <form id="f" novalidate>
+    <section>
+      <h2>出欠</h2>
+      <div class="row">
+        <span class="label">定時総会</span>
+        <div class="seg">
+          <label><input type="radio" name="soukai" value="出席"><span>出席</span></label>
+          <label><input type="radio" name="soukai" value="欠席"><span>欠席</span></label>
+        </div>
+      </div>
+      <div class="row">
+        <span class="label">新年懇親会</span>
+        <div class="seg">
+          <label><input type="radio" name="konshin" value="出席"><span>出席</span></label>
+          <label><input type="radio" name="konshin" value="欠席"><span>欠席</span></label>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>あなたについて</h2>
+      <div class="row">
+        <label class="label" for="iinkai">委員会名</label>
+        <select id="iinkai">
+          <option value="">選んでください</option>
+          <option>総務交流委員会</option>
+          <option>次世代育成委員会</option>
+          <option>未来共創会議</option>
+          <option>役員</option>
+          <option value="__other">そのほか（入力する）</option>
+        </select>
+        <input type="text" id="iinkaiOther" placeholder="委員会名" style="display:none;margin-top:8px">
+      </div>
+      <div class="row">
+        <label class="label" for="name">ご氏名</label>
+        <input type="text" id="name" autocomplete="name" placeholder="例：小樽 太郎">
+      </div>
+    </section>
+
+    <section>
+      <h2>委任状</h2>
+      <p class="quote">アクシデント等により予期せず欠席となる場合も想定されるため、出席の場合でも委任状の提出をお願い致します。</p>
+      <div class="row">
+        <label class="label" for="dairi">代理人</label>
+        <div class="suffix"><input type="text" id="dairi" placeholder="代理人のお名前"><span>君</span></div>
+      </div>
+      <div class="row">
+        <span class="label">署名</span>
+        <div class="pad" id="pad"><canvas id="sig"></canvas><div class="hint" id="hint">ここに指でお名前を書いてください</div></div>
+        <div class="tools"><button type="button" class="ghost" id="clear">書き直す</button></div>
+      </div>
+    </section>
+
+    <button type="submit" class="main-btn" id="make">PDF をつくる</button>
+    <p class="err" id="err" role="alert"></p>
+  </form>
+
+  <section id="result">
+    <h2>できあがり</h2>
+    <img id="preview" alt="委任状のできあがり">
+    <div class="btns">
+      <button type="button" class="b1" id="share">送る</button>
+      <button type="button" class="b2" id="save">保存する</button>
+    </div>
+    <p class="note">令和8年12月24日(木)までに、事務局へお送りください。</p>
+    <button type="button" class="ghost" id="back">入力に戻る</button>
+  </section>
+</main>
+
+<script>
+(() => {
+  const CFG = {
+    title: '≪定時総会・新年懇親会返信用紙≫',
+    to: '一般社団法人小樽青年会議所 事務局行',
+    year: '２０２７年度 一般社団法人小樽青年会議所',
+    meeting: '定時総会・新年懇親会',
+    proxyBody: '私儀、一般社団法人小樽青年会議所の定時総会に出席し議決する件について、',
+    deadline: 'なお、準備の都合上、令和８年12月24日(木)(必着)までにご返送いただきますようお願い申し上げます。',
+    note: 'アクシデント等により予期せず欠席となる場合も想定されるため、出席の場合でも委任状の提出をお願い致します。'
+  };
+
+  const $ = id => document.getElementById(id);
+  const sig = $('sig'), pad = $('pad'), hint = $('hint');
+  let sctx, drawn = false, drawing = false, last = null, pdfBlob = null, fileName = '';
+
+  // ---- 署名の欄 ----
+  function sizeSig() {
+    const r = sig.getBoundingClientRect(), d = window.devicePixelRatio || 1;
+    const keep = drawn ? sig.toDataURL() : null;
+    sig.width = Math.round(r.width * d); sig.height = Math.round(r.height * d);
+    sctx = sig.getContext('2d');
+    sctx.scale(d, d);
+    sctx.lineCap = 'round'; sctx.lineJoin = 'round'; sctx.lineWidth = 2.6; sctx.strokeStyle = '#111';
+    if (keep) { const im = new Image(); im.onload = () => sctx.drawImage(im, 0, 0, r.width, r.height); im.src = keep; }
+  }
+  const pos = e => { const r = sig.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+  sig.addEventListener('pointerdown', e => { e.preventDefault(); sig.setPointerCapture(e.pointerId); drawing = true; last = pos(e);
+    sctx.beginPath(); sctx.arc(last.x, last.y, 1.3, 0, Math.PI * 2); sctx.fillStyle = '#111'; sctx.fill(); mark(); });
+  sig.addEventListener('pointermove', e => { if (!drawing) return; e.preventDefault(); const p = pos(e);
+    sctx.beginPath(); sctx.moveTo(last.x, last.y); sctx.lineTo(p.x, p.y); sctx.stroke(); last = p; });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(t => sig.addEventListener(t, () => { drawing = false; }));
+  function mark() { if (!drawn) { drawn = true; hint.style.display = 'none'; } }
+  $('clear').onclick = () => { sctx.clearRect(0, 0, sig.width, sig.height); drawn = false; hint.style.display = ''; };
+  window.addEventListener('resize', sizeSig);
+  sizeSig();
+
+  $('iinkai').onchange = () => { $('iinkaiOther').style.display = $('iinkai').value === '__other' ? '' : 'none'; };
+
+  // ---- 入力を集める ----
+  function collect() {
+    const v = n => (document.querySelector(`input[name=${n}]:checked`) || {}).value || '';
+    const sel = $('iinkai').value;
+    return {
+      soukai: v('soukai'), konshin: v('konshin'),
+      iinkai: sel === '__other' ? $('iinkaiOther').value.trim() : sel,
+      name: $('name').value.trim(), dairi: $('dairi').value.trim()
+    };
+  }
+  function check(d) {
+    const miss = [];
+    if (!d.soukai) miss.push('定時総会の出欠');
+    if (!d.konshin) miss.push('新年懇親会の出欠');
+    if (!d.iinkai) miss.push('委員会名');
+    if (!d.name) miss.push('ご氏名');
+    if (!d.dairi) miss.push('代理人');
+    if (!drawn) miss.push('署名');
+    return miss;
+  }
+
+  // ---- 用紙を描く（A4・150dpi） ----
+  const W = 1240, H = 1754, M = 120;
+  const MIN = '"Yu Mincho","YuMincho","Hiragino Mincho ProN","Noto Serif JP","MS Mincho",serif';
+  function wrap(ctx, text, x, y, maxW, lh) {
+    let line = '';
+    for (const ch of text) {
+      if (ctx.measureText(line + ch).width > maxW && line) { ctx.fillText(line, x, y); y += lh; line = ch; }
+      else line += ch;
+    }
+    if (line) ctx.fillText(line, x, y);
+    return y + lh;
+  }
+  function choice(ctx, label, val, y) {
+    ctx.font = `34px ${MIN}`; ctx.textAlign = 'left';
+    ctx.fillText('●', 250, y); ctx.fillText(label, 300, y);
+    const xs = { '出席': 720, '欠席': 900 };
+    ctx.fillText('出 席', xs['出席'], y); ctx.fillText('・', 830, y); ctx.fillText('欠 席', xs['欠席'], y);
+    const cx = xs[val] + ctx.measureText('出 席').width / 2;
+    ctx.beginPath(); ctx.ellipse(cx, y - 12, 58, 30, 0, 0, Math.PI * 2); ctx.lineWidth = 3; ctx.stroke();
+  }
+  function underlineField(ctx, label, value, y) {
+    ctx.font = `32px ${MIN}`; ctx.textAlign = 'left';
+    ctx.fillText(label, 250, y);
+    ctx.fillText(value, 450, y);
+    ctx.beginPath(); ctx.moveTo(440, y + 12); ctx.lineTo(990, y + 12); ctx.lineWidth = 1.6; ctx.stroke();
+  }
+  function render(d) {
+    const c = document.createElement('canvas'); c.width = W; c.height = H;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#000'; ctx.strokeStyle = '#000'; ctx.textBaseline = 'alphabetic';
+
+    ctx.font = `bold 34px ${MIN}`; ctx.fillText(CFG.title, M, 150);
+    ctx.font = `30px ${MIN}`; ctx.fillText(CFG.to, M, 220);
+    ctx.textAlign = 'center';
+    ctx.font = `34px ${MIN}`; ctx.fillText(CFG.year, W / 2, 330);
+    ctx.font = `bold 44px ${MIN}`; ctx.fillText(CFG.meeting, W / 2, 395);
+
+    choice(ctx, '定 時 総 会', d.soukai, 500);
+    choice(ctx, '新 年 懇 親 会', d.konshin, 580);
+
+    underlineField(ctx, '委員会名', d.iinkai, 700);
+    underlineField(ctx, 'ご 氏 名', d.name, 790);
+
+    ctx.font = `26px ${MIN}`; ctx.textAlign = 'left';
+    wrap(ctx, CFG.note, M, 880, W - M * 2, 40);
+
+    ctx.textAlign = 'center'; ctx.font = `bold 48px ${MIN}`; ctx.fillText('委 任 状', W / 2, 1010);
+
+    ctx.textAlign = 'left'; ctx.font = `30px ${MIN}`;
+    // 本文と代理人の名前を1つの文として折り返す（名前には下線）
+    const toks = [...CFG.proxyBody].map(t => ({ t, u: false }))
+      .concat([...('　' + d.dairi + '　')].map(t => ({ t, u: true })))
+      .concat([...'君を代理人に選任致しましたので、お届け致します。'].map(t => ({ t, u: false })));
+    let x = M, y = 1090;
+    for (const k of toks) {
+      const w = ctx.measureText(k.t).width;
+      if (x + w > W - M) { x = M; y += 50; }
+      ctx.fillText(k.t, x, y);
+      if (k.u) { ctx.beginPath(); ctx.moveTo(x, y + 10); ctx.lineTo(x + w, y + 10); ctx.lineWidth = 1.6; ctx.stroke(); }
+      x += w;
+    }
+    y += 50;
+
+    const now = new Date();
+    const rw = now.getFullYear() - 2018;
+    ctx.fillText(`令和 ${rw} 年 ${now.getMonth() + 1} 月 ${now.getDate()} 日`, 250, y + 60);
+
+    const sy = y + 190;
+    ctx.fillText('ご 氏 名', 250, sy);
+    ctx.fillText(d.name, 450, sy);
+    ctx.beginPath(); ctx.moveTo(440, sy + 12); ctx.lineTo(1120, sy + 12); ctx.lineWidth = 1.6; ctx.stroke();
+    // 署名（印の代わり）
+    // 書いた所だけを切り出して、線の右側に収める
+    const sd = sctx.getImageData(0, 0, sig.width, sig.height).data;
+    let x0 = sig.width, y0 = sig.height, x1 = 0, y1 = 0;
+    for (let yy = 0; yy < sig.height; yy++) for (let xx = 0; xx < sig.width; xx++) {
+      if (sd[(yy * sig.width + xx) * 4 + 3] > 20) { if (xx < x0) x0 = xx; if (xx > x1) x1 = xx; if (yy < y0) y0 = yy; if (yy > y1) y1 = yy; }
+    }
+    const bw = x1 - x0 + 1, bh = y1 - y0 + 1;
+    const ks = Math.min(400 / bw, 110 / bh);
+    const dw = bw * ks, dh = bh * ks;
+    ctx.drawImage(sig, x0, y0, bw, bh, 1110 - dw, sy + 6 - dh, dw, dh);
+
+    ctx.font = `26px ${MIN}`;
+    wrap(ctx, CFG.deadline, M, sy + 140, W - M * 2, 40);
+
+    ctx.fillStyle = '#555'; ctx.font = `20px ${MIN}`;
+    const pad2 = n => String(n).padStart(2, '0');
+    ctx.fillText(`電子で記入・署名　${now.getFullYear()}年${now.getMonth() + 1}月${now.getDate()}日 ${pad2(now.getHours())}:${pad2(now.getMinutes())}`, M, H - 80);
+    return c;
+  }
+
+  // ---- JPEG 1枚の PDF をつくる ----
+  function makePdf(jpegBytes, pw, ph) {
+    const enc = new TextEncoder(), parts = [], offs = [];
+    let len = 0;
+    const push = x => { const b = typeof x === 'string' ? enc.encode(x) : x; parts.push(b); len += b.length; };
+    const obj = (n, body) => { offs[n] = len; push(`${n} 0 obj\n`); body(); push('\nendobj\n'); };
+    const A4W = 595.28, A4H = 841.89;
+    push('%PDF-1.4\n'); push(new Uint8Array([0x25, 0xE2, 0xE3, 0xCF, 0xD3, 0x0A]));
+    obj(1, () => push('<< /Type /Catalog /Pages 2 0 R >>'));
+    obj(2, () => push('<< /Type /Pages /Kids [3 0 R] /Count 1 >>'));
+    obj(3, () => push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${A4W} ${A4H}] /Resources << /XObject << /Im0 5 0 R >> >> /Contents 4 0 R >>`));
+    const cs = `q ${A4W} 0 0 ${A4H} 0 0 cm /Im0 Do Q`;
+    obj(4, () => { push(`<< /Length ${cs.length} >>\nstream\n`); push(cs); push('\nendstream'); });
+    obj(5, () => { push(`<< /Type /XObject /Subtype /Image /Width ${pw} /Height ${ph} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpegBytes.length} >>\nstream\n`); push(jpegBytes); push('\nendstream'); });
+    const xref = len;
+    let x = 'xref\n0 6\n0000000000 65535 f \n';
+    for (let i = 1; i <= 5; i++) x += String(offs[i]).padStart(10, '0') + ' 00000 n \n';
+    push(x); push(`trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`);
+    return new Blob(parts, { type: 'application/pdf' });
+  }
+  const dataUrlBytes = u => { const s = atob(u.split(',')[1]); const b = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i); return b; };
+
+  $('f').addEventListener('submit', e => {
+    e.preventDefault();
+    const d = collect(), miss = check(d);
+    if (miss.length) { $('err').textContent = `まだ入っていません：${miss.join('・')}`; return; }
+    $('err').textContent = '';
+    const c = render(d);
+    const url = c.toDataURL('image/jpeg', 0.92);
+    pdfBlob = makePdf(dataUrlBytes(url), c.width, c.height);
+    const t = new Date(), p = n => String(n).padStart(2, '0');
+    fileName = `委任状_${d.name.replace(/[\\/:*?"<>|\s]/g, '')}_${t.getFullYear()}${p(t.getMonth() + 1)}${p(t.getDate())}.pdf`;
+    $('preview').src = url;
+    $('f').style.display = 'none'; $('result').style.display = 'block';
+    $('share').style.display = (navigator.canShare && navigator.canShare({ files: [new File([pdfBlob], fileName, { type: 'application/pdf' })] })) ? '' : 'none';
+    window.scrollTo(0, 0);
+  });
+
+  $('share').onclick = async () => {
+    try { await navigator.share({ files: [new File([pdfBlob], fileName, { type: 'application/pdf' })], title: '委任状' }); }
+    catch (err) { if (err.name !== 'AbortError') save(); }
+  };
+  function save() {
+    const a = document.createElement('a'); a.href = URL.createObjectURL(pdfBlob); a.download = fileName;
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  }
+  $('save').onclick = save;
+  $('back').onclick = () => { $('result').style.display = 'none'; $('f').style.display = ''; sizeSig(); };
+})();
+</script>
+</body>
+</html>
